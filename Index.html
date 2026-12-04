@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overtelarance??</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-fresh">
+
+  <div class="container">
+    <div class="header">
+      <h1>Overtelarance??</h1>
+    </div>
+
+    <!-- Switch 3 Opsi: Fresh, Frozen, Rendering -->
+    <div class="switch-wrapper mode-fresh" id="modeSwitch">
+      <div class="switch-slider"></div>
+      <div class="switch-option active" data-mode="fresh" onclick="setMode('fresh')">Fresh</div>
+      <div class="switch-option" data-mode="frozen" onclick="setMode('frozen')">Frozen</div>
+      <div class="switch-option" data-mode="rendering" onclick="setMode('rendering')">Rendering</div>
+    </div>
+
+    <div class="input-group">
+      <label for="beratAwal">Berat Awal</label>
+      <div class="input-box">
+        <input type="number" id="beratAwal" placeholder="0.00" step="any" min="0" oninput="hitungSusut()" />
+        <span>kg</span>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label for="beratAkhir">Berat Setelah Susut</label>
+      <div class="input-box">
+        <input type="number" id="beratAkhir" placeholder="0.00" step="any" min="0" oninput="hitungSusut()" />
+        <span>kg</span>
+      </div>
+    </div>
+
+    <div class="result-card">
+      <div class="result-grid">
+        <div class="result-item">
+          <div class="result-label">Susut (Berat)</div>
+          <div class="result-value" id="hasilSusutKg">0.00 kg</div>
+          <div class="result-sub" id="hasilSusutGram">0 gram</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Susut (%)</div>
+          <div class="result-value" id="hasilPersen">0.00%</div>
+          <div class="result-sub">&nbsp;</div>
+        </div>
+      </div>
+
+      <div class="status-box" id="statusBox">
+        Masukkan berat untuk cek
+      </div>
+    </div>
+
+    <button class="btn-reset" onclick="resetForm()">Reset</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
