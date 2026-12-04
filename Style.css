@@ -1,0 +1,296 @@
+/* Variabel Warna Default (Mode Fresh - Oranye) */
+:root {
+  --bg-gradient: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+  --card-bg: #ffffff;
+  --primary: #f97316;
+  --primary-hover: #ea580c;
+  --primary-soft: #fff7ed;
+  --border-soft: #fed7aa;
+  --text-main: #431407;
+  --text-muted: #9a3412;
+  --badge-bg: #ffedd5;
+  --badge-text: #c2410c;
+  --shadow: 0 12px 30px rgba(249, 115, 22, 0.15);
+}
+
+/* Tema Mode Frozen (Biru) */
+body.theme-frozen {
+  --bg-gradient: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  --primary: #0284c7;
+  --primary-hover: #0369a1;
+  --primary-soft: #f0f9ff;
+  --border-soft: #bae6fd;
+  --text-main: #0c4a6e;
+  --text-muted: #0369a1;
+  --badge-bg: #e0f2fe;
+  --badge-text: #0369a1;
+  --shadow: 0 12px 30px rgba(2, 132, 199, 0.15);
+}
+
+/* Tema Mode Rendering (Ungu) */
+body.theme-rendering {
+  --bg-gradient: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+  --primary: #7c3aed;
+  --primary-hover: #6d28d9;
+  --primary-soft: #f5f3ff;
+  --border-soft: #ddd6fe;
+  --text-main: #3b0764;
+  --text-muted: #6d28d9;
+  --badge-bg: #ede9fe;
+  --badge-text: #5b21b6;
+  --shadow: 0 12px 30px rgba(124, 58, 237, 0.15);
+}
+
+/* Tema Darurat saat Overtelarance (Merah) */
+body.theme-over {
+  --bg-gradient: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%) !important;
+  --primary: #dc2626 !important;
+  --primary-hover: #b91c1c !important;
+  --primary-soft: #fef2f2 !important;
+  --border-soft: #fecaca !important;
+  --text-main: #7f1d1d !important;
+  --text-muted: #991b1b !important;
+  --badge-bg: #fee2e2 !important;
+  --badge-text: #b91c1c !important;
+  --shadow: 0 12px 32px rgba(220, 38, 38, 0.25) !important;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-gradient);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: var(--text-main);
+}
+
+.container {
+  width: 100%;
+  max-width: 440px;
+  background: var(--card-bg);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+  border: 2px solid var(--border-soft);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--primary);
+}
+
+/* Switch 3 Opsi: Fresh, Frozen, Rendering */
+.switch-wrapper {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--primary-soft);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 5px;
+  margin-bottom: 24px;
+  user-select: none;
+}
+
+.switch-slider {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: calc((100% - 10px) / 3);
+  height: calc(100% - 10px);
+  background: var(--primary);
+  border-radius: 12px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background 0.35s ease;
+  z-index: 1;
+}
+
+.switch-wrapper.mode-fresh .switch-slider {
+  transform: translateX(0%);
+}
+
+.switch-wrapper.mode-frozen .switch-slider {
+  transform: translateX(100%);
+}
+
+.switch-wrapper.mode-rendering .switch-slider {
+  transform: translateX(200%);
+}
+
+.switch-option {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 12px 4px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.switch-option.active {
+  color: #ffffff;
+}
+
+/* Input Group */
+.input-group {
+  margin-bottom: 18px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 14px 48px 14px 16px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  border-radius: 14px;
+  border: 2px solid var(--border-soft);
+  background: var(--primary-soft);
+  color: var(--text-main);
+  outline: none;
+}
+
+.input-box input:focus {
+  border-color: var(--primary);
+  background: #ffffff;
+}
+
+.input-box span {
+  position: absolute;
+  right: 16px;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Output Card */
+.result-card {
+  background: var(--primary-soft);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 22px;
+  margin-bottom: 20px;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.result-item {
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-soft);
+  text-align: center;
+}
+
+.result-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.result-value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.result-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Status Box */
+.status-box {
+  text-align: center;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border: 1.5px solid var(--border-soft);
+}
+
+body.theme-over .status-box {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #b91c1c;
+}
+
+.status-safe {
+  background: #dcfce7 !important;
+  color: #15803d !important;
+  border-color: #86efac !important;
+}
+
+/* Tombol Reset */
+.btn-reset {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+}
+
+.btn-reset:hover {
+  background: var(--primary-hover);
+}
+
+.btn-reset:active {
+  transform: scale(0.98);
+}
+
+/* Hilangkan panah spinner pada input number */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
